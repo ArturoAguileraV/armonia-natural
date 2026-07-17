@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Armonía Natural | Aceites Esenciales y Esoterismo</title>
+    <!-- Tailwind CSS CDN para desarrollo rápido -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        natural: {
+                            50: '#fcfbf7',
+                            100: '#f3f0e3',
+                            600: '#7c724f',
+                            800: '#4a442d',
+                        },
+                        mistico: {
+                            600: '#5c4d6c',
+                            800: '#382f42',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Iconos de Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-natural-50 text-stone-800 font-sans antialiased">
+
+    <!-- HEADER / NAVEGACIÓN -->
+    <!-- Mantenemos la barra superior con el z-index más alto (z-50) para que siempre esté al frente -->
+    <header class="sticky top-0 z-50 bg-natural-50 border-b border-natural-100">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center h-[73px]">
+            <!-- Logo -->
+            <a href="#inicio" class="flex items-center gap-2">
+                <i data-lucide="sparkles" class="text-emerald-600 w-6 h-6"></i>
+                <span class="font-serif text-xl font-bold tracking-wide text-natural-800">Armonía Natural</span>
+            </a>
+            
+            <!-- Menú Escritorio -->
+            <nav class="hidden md:flex gap-8 text-sm font-medium text-stone-600">
+                <a href="#inicio" class="hover:text-emerald-600 transition-colors">Inicio</a>
+                <a href="#nosotros" class="hover:text-emerald-600 transition-colors">Nosotros</a>
+                <a href="#catalogo" class="hover:text-emerald-600 transition-colors">Catálogo</a>
+                <a href="#como-comprar" class="hover:text-emerald-600 transition-colors">Cómo Comprar</a>
+                <a href="#contacto" class="hover:text-emerald-600 transition-colors">Contacto</a>
+            </nav>
+
+            <!-- Botón de Acción Principal (Escritorio) -->
+            <div class="hidden md:flex items-center">
+                <a href="#catalogo" class="bg-emerald-700 hover:bg-emerald-800 text-white px-5 py-2 rounded-full text-sm font-medium transition-all shadow-sm flex items-center gap-2">
+                    <i data-lucide="book-open" class="w-4 h-4"></i>
+                    Ver Catálogo
+                </a>
+            </div>
+
+            <!-- Botón Hamburguesa (Móvil) mejorado -->
+            <button id="menu-btn" class="md:hidden text-stone-700 hover:text-emerald-600 focus:outline-none p-2" aria-label="Abrir menú">
+                <!-- El icono de menú se muestra por defecto -->
+                <i id="icon-hamburger" data-lucide="menu" class="w-6 h-6 block"></i>
+                <!-- El icono de X empieza oculto (hidden) -->
+                <i id="icon-close" data-lucide="x" class="w-6 h-6 hidden"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- MENÚ DESPLEGABLE MÓVIL (FUERA DEL HEADER) -->
+    <!-- Usamos z-40 para que quede justo detrás de la barra superior. 
+         top-[73px] lo posiciona exactamente debajo de la barra y h-[calc(100vh-73px)] llena el resto de la pantalla móvil -->
+    <div id="mobile-menu" class="fixed top-[73px] right-0 w-full h-[calc(100vh-73px)] bg-natural-50 z-40 translate-x-full transition-transform duration-300 ease-in-out md:hidden flex flex-col justify-start pt-16 items-center gap-8 text-xl font-medium text-stone-800 shadow-xl overflow-y-auto">
+        <a href="#inicio" class="mobile-link hover:text-emerald-600 transition-colors py-2 w-full text-center">Inicio</a>
+        <a href="#nosotros" class="mobile-link hover:text-emerald-600 transition-colors py-2 w-full text-center">Nosotros</a>
+        <a href="#catalogo" class="mobile-link hover:text-emerald-600 transition-colors py-2 w-full text-center">Catálogo</a>
+        <a href="#como-comprar" class="mobile-link hover:text-emerald-600 transition-colors py-2 w-full text-center">Cómo Comprar</a>
+        <a href="#contacto" class="mobile-link hover:text-emerald-600 transition-colors py-2 w-full text-center">Contacto</a>
+        <a href="#catalogo" class="mobile-link bg-emerald-700 text-white px-8 py-3 rounded-full text-base font-medium transition-colors flex items-center gap-2 mt-4 shadow-md">
+            <i data-lucide="book-open" class="w-5 h-5"></i>
+            Ver Catálogo
+        </a>
+    </div>
+
+
+
+    <!-- HERO SECTION (Inicio) -->
+    <!-- min-h-[calc(100vh-73px)] asegura que ocupe toda la pantalla restante tras el header -->
+    <section id="inicio" class="scroll-mt-[73px] min-h-[calc(100vh-73px)] flex items-center justify-center bg-gradient-to-tr from-stone-100 via-natural-100/50 to-emerald-50/30 px-4 relative">
+        <div class="max-w-4xl mx-auto text-center space-y-6 py-12">
+            <span class="inline-block bg-emerald-100/60 text-emerald-800 text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full">Bienestar Integral y Misticismo</span>
+            <h1 class="text-4xl md:text-6xl font-serif text-stone-900 leading-tight">Encuentra tu balance con el poder de la naturaleza</h1>
+            <p class="text-lg md:text-xl text-stone-600 max-w-2xl mx-auto font-light">
+                Explora nuestra curada selección de aceites esenciales puros, alternativas naturistas y accesorios esotéricos para armonizar tu cuerpo, mente y espacio.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center pt-4">
+                <a href="#catalogo" class="bg-emerald-700 hover:bg-emerald-800 text-white px-8 py-4 rounded-xl font-medium shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="download" class="w-5 h-5"></i>
+                    Descargar Catálogo PDF
+                </a>
+                <a href="#como-comprar" class="bg-white hover:bg-stone-50 text-stone-800 border border-stone-200 px-8 py-4 rounded-xl font-medium transition-all flex items-center justify-center gap-2">
+                    ¿Cómo hacer un pedido?
+                    <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+        <div class="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-natural-50 to-transparent"></div>
+    </section>
+
+    <!-- SOBRE NOSOTROS -->
+    <section id="nosotros" class="scroll-mt-[73px] min-h-[calc(100vh-73px)] flex items-center py-20 px-4 max-w-5xl mx-auto">
+        <div class="grid md:grid-cols-2 gap-12 items-center w-full">
+            <div class="space-y-6">
+                <h2 class="text-3xl font-serif text-stone-900">Naturaleza y mística en perfecta armonía</h2>
+                <p class="text-stone-600 leading-relaxed">
+                    Creemos firmemente que la tierra nos provee de todo lo necesario para sanar y mantener el equilibrio energético. Por ello, seleccionamos meticulosamente cada aceite esencial, planta medicinal y amuleto energético.
+                </p>
+                <div class="space-y-4">
+                    <div class="flex gap-4">
+                        <div class="bg-emerald-100 text-emerald-700 p-3 rounded-lg h-fit">
+                            <i data-lucide="shield-check" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-stone-900">Calidad Asegurada</h4>
+                            <p class="text-sm text-stone-600">Aceites 100% puros de grado terapéutico y extractos naturales auténticos.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="bg-purple-100 text-purple-700 p-3 rounded-lg h-fit">
+                            <i data-lucide="moon" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-stone-900">Intención Mística</h4>
+                            <p class="text-sm text-stone-600">Accesorios esotéricos consagrados para ayudarte a canalizar tus intenciones.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Contenedor de la imagen -->
+            <div class="bg-stone-200 rounded-2xl aspect-[4/3] md:aspect-square overflow-hidden shadow-md flex items-center justify-center relative">
+                <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&q=80&w=800');"></div>
+                <div class="absolute inset-0 bg-stone-900/10"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN CATÁLOGO -->
+    <section id="catalogo" class="scroll-mt-[73px] min-h-[calc(100vh-73px)] flex items-center py-20 bg-natural-100 px-4">
+        <div class="max-w-6xl mx-auto text-center space-y-12 w-full">
+            <div class="space-y-4 max-w-2xl mx-auto">
+                <h2 class="text-3xl md:text-4xl font-serif text-stone-900">Explora Nuestro Catálogo Digital</h2>
+                <p class="text-stone-600">Hemos reunido nuestras mejores alternativas en un catálogo interactivo que puedes descargar y llevar contigo en tu celular.</p>
+            </div>
+
+            <!-- Tarjetas de Categorías -->
+            <div class="grid sm:grid-cols-3 gap-6 max-w-4xl mx-auto text-left">
+                <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow space-y-4">
+                    <div class="text-emerald-600"><i data-lucide="droplet" class="w-8 h-8"></i></div>
+                    <h3 class="font-serif text-lg font-bold">Aceites Esenciales</h3>
+                    <p class="text-sm text-stone-500">Lavanda, menta, árbol de té y mezclas especiales para difusor o uso tópico.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow space-y-4">
+                    <div class="text-amber-700"><i data-lucide="leaf" class="w-8 h-8"></i></div>
+                    <h3 class="font-serif text-lg font-bold">Herbolaria y Naturismo</h3>
+                    <p class="text-sm text-stone-500">Tés e infusiones orgánicas, suplementos alimenticios y cosmética natural.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow space-y-4">
+                    <div class="text-purple-600"><i data-lucide="gem" class="w-8 h-8"></i></div>
+                    <h3 class="font-serif text-lg font-bold">Accesorios Místicos</h3>
+                    <p class="text-sm text-stone-500">Inciensos de resina, cuarzos naturales, péndulos y sahumerios de limpieza.</p>
+                </div>
+            </div>
+
+            <!-- Botones de Acción para el PDF -->
+            <div class="bg-white p-8 rounded-3xl max-w-2xl mx-auto border border-stone-200/60 shadow-sm space-y-6">
+                <div class="flex justify-center"><i data-lucide="file-text" class="w-12 h-12 text-emerald-600"></i></div>
+                <div>
+                    <h3 class="text-xl font-semibold text-stone-900">Catálogo Temporada Actual</h3>
+                    <p class="text-sm text-stone-500 mt-1">Formato PDF optimizado para dispositivos móviles • Peso aproximado: 3.4 MB</p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                    <a href="assets/pdf/catalogo.pdf" download class="bg-emerald-700 hover:bg-emerald-800 text-white px-6 py-3 rounded-xl font-medium transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="download-cloud" class="w-5 h-5"></i>
+                        Descargar PDF
+                    </a>
+                    <a href="assets/pdf/catalogo.pdf" target="_blank" class="bg-stone-100 hover:bg-stone-200 text-stone-700 px-6 py-3 rounded-xl font-medium transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="eye" class="w-5 h-5"></i>
+                        Ver en línea
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CÓMO COMPRAR -->
+    <section id="como-comprar" class="scroll-mt-[73px] min-h-[calc(100vh-73px)] flex items-center py-20 px-4">
+        <div class="max-w-4xl mx-auto text-center space-y-12 w-full">
+            <h2 class="text-3xl font-serif text-stone-900">¿Cómo realizar tu compra?</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8 text-left">
+                <div class="space-y-3 relative">
+                    <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-lg">1</div>
+                    <h4 class="font-bold text-stone-900">Elige del Catálogo</h4>
+                    <p class="text-sm text-stone-600">Descarga el PDF, explora nuestras opciones y toma captura o anota los productos que deseas ordenar.</p>
+                </div>
+                <div class="space-y-3 relative">
+                    <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-lg">2</div>
+                    <h4 class="font-bold text-stone-900">Escríbenos a WhatsApp</h4>
+                    <p class="text-sm text-stone-600">Presiona el botón de abajo. Se abrirá un chat directo donde resolveremos tus dudas y confirmaremos inventario.</p>
+                </div>
+                <div class="space-y-3 relative">
+                    <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-lg">3</div>
+                    <h4 class="font-bold text-stone-900">Paga y Recibe</h4>
+                    <p class="text-sm text-stone-600">Te daremos las cuentas bancarias para tu transferencia y acordaremos la entrega (envío a domicilio o retiro físico).</p>
+                </div>
+            </div>
+
+            <div class="pt-6">
+                <a href="https://wa.me/521234567890?text=Hola,%20vengo%20de%20su%20página%20web.%20Me%20interesa%20pedir%20información%20sobre%20unos%20productos%20del%20catálogo." 
+                   target="_blank" 
+                   rel="noopener noreferrer"
+                   class="inline-flex items-center gap-3 bg-[#25D366] hover:bg-[#20ba5a] text-white px-8 py-4 rounded-xl font-bold shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5">
+                    <i data-lucide="message-circle" class="w-6 h-6 fill-current"></i>
+                    Hacer Pedido por WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE CONTACTO / SOPORTE -->
+    <section id="contacto" class="scroll-mt-[73px] min-h-[calc(100vh-73px)] flex items-center py-20 bg-stone-100 px-4">
+        <div class="max-w-4xl mx-auto w-full">
+            <div class="text-center space-y-4 mb-12">
+                <span class="inline-block bg-purple-100/80 text-purple-800 text-xs font-semibold tracking-widest uppercase px-3 py-1 rounded-full">¿Tienes dudas?</span>
+                <h2 class="text-3xl font-serif text-stone-900">Soporte y Atención Personalizada</h2>
+                <p class="text-stone-600 max-w-lg mx-auto">Si tienes preguntas sobre el uso de los aceites, necesitas asesoría con algún accesorio o tienes problemas con tu descarga, escríbenos.</p>
+            </div>
+
+            <div class="bg-white rounded-3xl p-8 md:p-12 shadow-sm border border-stone-200/60 max-w-2xl mx-auto">
+                <form action="https://api.web3forms.com/submit" method="POST" class="space-y-6">
+                    <input type="hidden" name="access_key" value="AQUÍ_VA_TU_LLAVE_DE_WEB3FORMS">
+                    <input type="hidden" name="subject" value="Nuevo mensaje de soporte - Armonía Natural">
+                    <input type="hidden" name="from_name" value="Web Armonía Natural">
+
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label for="name" class="text-sm font-semibold text-stone-700 block">Nombre completo</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-stone-400">
+                                    <i data-lucide="user" class="w-4 h-4"></i>
+                                </span>
+                                <input type="text" name="name" id="name" required placeholder="Ej. Ana Pérez" 
+                                    class="w-full pl-10 pr-4 py-3 rounded-xl border border-stone-200 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 transition-all outline-none text-sm text-stone-800">
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label for="email" class="text-sm font-semibold text-stone-700 block">Correo electrónico</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-stone-400">
+                                    <i data-lucide="mail" class="w-4 h-4"></i>
+                                </span>
+                                <input type="email" name="email" id="email" required placeholder="ana@ejemplo.com" 
+                                    class="w-full pl-10 pr-4 py-3 rounded-xl border border-stone-200 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 transition-all outline-none text-sm text-stone-800">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label for="category" class="text-sm font-semibold text-stone-700 block">¿En qué podemos ayudarte?</label>
+                        <select name="category" id="category" required 
+                            class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 transition-all outline-none text-sm text-stone-800 bg-white">
+                            <option value="" disabled selected>Selecciona una opción</option>
+                            <option value="Asesoría de Producto">Asesoría sobre productos (Aceites / Cuarzos)</option>
+                            <option value="Problema con el Catálogo">Problema al descargar o ver el catálogo</option>
+                            <option value="Duda sobre Envíos / Pagos">Pregunta sobre envíos y métodos de pago</option>
+                            <option value="Otro Asunto">Otro asunto</option>
+                        </select>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label for="message" class="text-sm font-semibold text-stone-700 block">Tu mensaje</label>
+                        <textarea name="message" id="message" rows="4" required placeholder="Escribe aquí tus dudas en detalle..." 
+                            class="w-full px-4 py-3 rounded-xl border border-stone-200 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 transition-all outline-none text-sm text-stone-800 resize-none"></textarea>
+                    </div>
+
+                    <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
+
+                    <button type="submit" 
+                        class="w-full bg-stone-900 hover:bg-stone-800 text-white py-4 rounded-xl font-medium shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        Enviar Mensaje
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-stone-900 text-stone-400 py-12 px-4 border-t border-stone-800">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <i data-lucide="sparkles" class="text-emerald-400 w-5 h-5"></i>
+                <span class="font-serif text-lg font-bold tracking-wide text-white">Armonía Natural</span>
+            </div>
+            <p class="text-xs">&copy; 2026 Armonía Natural. Todos los derechos reservados.</p>
+            <div class="flex gap-4">
+                <a href="#" class="hover:text-white transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                <a href="#" class="hover:text-white transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+            </div>
+        </div>
+    </footer>
+
+   <!-- SCRIPT DE INTERACTIVIDAD -->
+    <script>
+        // Inicializar los iconos de Lucide
+        lucide.createIcons();
+
+        // Lógica corregida para abrir/cerrar el menú móvil
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconHamburger = document.getElementById('icon-hamburger');
+        const iconClose = document.getElementById('icon-close');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            const isOpen = mobileMenu.classList.contains('translate-x-0');
+            
+            if (isOpen) {
+                // 1. Cerrar menú desplazándolo a la derecha
+                mobileMenu.classList.remove('translate-x-0');
+                mobileMenu.classList.add('translate-x-full');
+                
+                // 2. Intercambiar iconos: Muestra hamburguesa, oculta la X
+                iconHamburger.classList.remove('hidden');
+                iconHamburger.classList.add('block');
+                iconClose.classList.remove('block');
+                iconClose.classList.add('hidden');
+                
+                // 3. Habilitar scroll de fondo
+                document.body.classList.remove('overflow-hidden');
+            } else {
+                // 1. Abrir menú
+                mobileMenu.classList.remove('translate-x-full');
+                mobileMenu.classList.add('translate-x-0');
+                
+                // 2. Intercambiar iconos: Oculta hamburguesa, muestra la X
+                iconHamburger.classList.remove('block');
+                iconHamburger.classList.add('hidden');
+                iconClose.classList.remove('hidden');
+                iconClose.classList.add('block');
+                
+                // 3. Bloquear scroll de fondo
+                document.body.classList.add('overflow-hidden');
+            }
+        }
+
+        // Evento click para abrir/cerrar el menú
+        menuBtn.addEventListener('click', toggleMenu);
+
+        // Cerrar menú automáticamente al dar click en un enlace
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (mobileMenu.classList.contains('translate-x-0')) {
+                    toggleMenu();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
